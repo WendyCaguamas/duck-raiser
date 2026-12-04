@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#100B0B">
+
+    <title>DUCK SLAYER | HELL HAS FEATHERS</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Tipografías -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Rajdhani:wght@500;600;700;800&display=swap"
+          rel="stylesheet">
+
+</head>
+
+<body>
+
+    <!-- ===================================
+         GAME ROOT
+    ==================================== -->
+
+    <main id="game-container">
+
+        <!-- EFECTOS VISUALES -->
+        <div class="screen-vignette"></div>
+        <div class="screen-noise"></div>
+        <div class="screen-scanlines"></div>
+
+        <!-- ===================================
+             GAME HEADER / HUD
+        ==================================== -->
+
+        <header id="game-hud">
+
+            <div class="hud-left">
+
+                <div class="game-logo">
+                    <span class="logo-icon">☠</span>
+
+                    <div class="logo-text">
+                        <h1>DUCK SLAYER</h1>
+                        <span>HELL HAS FEATHERS</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="hud-center">
+
+                <div class="level-indicator">
+                    <span class="hud-label">LOCATION</span>
+                    <span class="hud-value">THE BLOOD PITS</span>
+                </div>
+
+            </div>
+
+            <div class="hud-right">
+
+                <div class="weapon-indicator">
+                    <span class="hud-label">WEAPON</span>
+                    <span class="hud-value">KATANA // 01</span>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- ===================================
+             GAME WORLD
+        ==================================== -->
+
+        <section id="game-world">
+
+            <canvas id="gameCanvas"></canvas>
+
+
+            <!-- CENTRO DE LA PANTALLA -->
+
+            <div id="crosshair">
+
+                <span></span>
+                <span></span>
+
+            </div>
+
+
+            <!-- MENSAJE DE UBICACIÓN -->
+
+            <div id="location-notice">
+
+                <span>ENTERING HELL</span>
+
+                <h2>THE BLOOD PITS</h2>
+
+                <div class="notice-line"></div>
+
+            </div>
+
+
+            <!-- ===================================
+                 START SCREEN
+            ==================================== -->
+
+            <div id="start-screen">
+
+                <div class="title-decoration">
+                    <span>☠</span>
+                    <div></div>
+                    <span>☠</span>
+                </div>
+
+                <div class="main-title">
+
+                    <p class="title-overline">
+                        THE AFTERLIFE IS ABOUT TO GET LOUD
+                    </p>
+
+                    <h2>DUCK<br><span>SLAYER</span></h2>
+
+                    <p class="title-subtitle">
+                        HELL HAS FEATHERS.
+                    </p>
+
+                </div>
+
+                <div class="start-divider"></div>
+
+                <p class="start-description">
+                    ONE GOOSE. ONE KATANA.<br>
+                    AN INFINITE AMOUNT OF DEMONS.
+                </p>
+
+                <button id="start-button">
+
+                    <span>▶</span>
+                    ENTER THE HELL
+
+                </button>
+
+                <div class="start-footer">
+
+                    <span>NO MERCY.</span>
+                    <span>NO BREAD.</span>
+                    <span>ONLY BLOOD.</span>
+
+                </div>
+
+            </div>
+
+
+            <!-- ===================================
+                 DAMAGE OVERLAY
+            ==================================== -->
+
+            <div id="damage-overlay"></div>
+
+        </section>
+
+
+        <!-- ===================================
+             BOTTOM HUD
+        ==================================== -->
+
+        <footer id="bottom-hud">
+
+            <!-- HEALTH -->
+
+            <div class="hud-panel health-panel">
+
+                <div class="hud-panel-title">
+                    <span class="hud-icon">♥</span>
+                    VITALITY
+                </div>
+
+                <div class="hud-number">
+                    <span id="health-value">100</span>
+                    <small>/ 100</small>
+                </div>
+
+                <div class="hud-bar">
+                    <div id="health-fill" class="health-fill"></div>
+                </div>
+
+            </div>
+
+
+            <!-- KATANA -->
+
+            <div class="hud-panel weapon-panel">
+
+                <div class="hud-panel-title">
+                    <span class="hud-icon">⚔</span>
+                    CURRENT WEAPON
+                </div>
+
+                <div class="weapon-name">
+                    HELLFANG
+                </div>
+
+                <div class="weapon-description">
+                    CURSED SAMURAI BLADE
+                </div>
+
+            </div>
+
+
+            <!-- ENEMIES -->
+
+            <div class="hud-panel enemy-panel">
+
+                <div class="hud-panel-title">
+                    <span class="hud-icon">☠</span>
+                    DEMONS SLAIN
+                </div>
+
+                <div class="hud-number">
+                    <span id="kill-count">000</span>
+                </div>
+
+                <div class="enemy-description">
+                    CLEANSE THE PITS.
+                </div>
+
+            </div>
+
+
+            <!-- CONTROLS -->
+
+            <div class="hud-panel controls-panel">
+
+                <div class="hud-panel-title">
+                    COMBAT CONTROLS
+                </div>
+
+                <div class="control-row">
+                    <kbd>W A S D</kbd>
+                    <span>MOVE</span>
+                </div>
+
+                <div class="control-row">
+                    <kbd>MOUSE</kbd>
+                    <span>LOOK</span>
+                </div>
+
+                <div class="control-row">
+                    <kbd>CLICK</kbd>
+                    <span>SLASH</span>
+                </div>
+
+                <div class="control-row">
+                    <kbd>SPACE</kbd>
+                    <span>DODGE</span>
+                </div>
+
+            </div>
+
+        </footer>
+
+
+        <!-- ===================================
+             GAME MESSAGE
+        ==================================== -->
+
+        <div id="game-message">
+
+            <span id="message-text">
+                PREPARE FOR SLAUGHTER
+            </span>
+
+        </div>
+
+    </main>
+
+
+    <!-- ===================================
+         GAME ENGINE
+    ==================================== -->
+
+    <script type="module" src="js/game.js"></script>
+
+</body>
+</html>
