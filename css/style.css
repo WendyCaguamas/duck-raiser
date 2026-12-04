@@ -1,0 +1,1050 @@
+/* =====================================================
+   DUCK SLAYER
+   HELL HAS FEATHERS
+   VISUAL ENGINE - ARCADE FPS STYLE
+===================================================== */
+
+/* =====================================================
+   VARIABLES
+===================================================== */
+
+:root {
+    --black: #100B0B;
+    --dark: #181010;
+    --panel: #211515;
+    --panel-light: #30201C;
+
+    --red: #D93627;
+    --red-dark: #821C19;
+    --red-light: #FF4934;
+
+    --orange: #E47732;
+    --yellow: #E7B65B;
+
+    --white: #E9DFD0;
+    --gray: #9D8D7E;
+    --border: #573027;
+
+    --font-title: 'Black Ops One', Impact, sans-serif;
+    --font-main: 'Rajdhani', sans-serif;
+}
+
+/* =====================================================
+   RESET
+===================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+
+    background: var(--black);
+    color: var(--white);
+
+    font-family: var(--font-main);
+}
+
+body {
+    user-select: none;
+}
+
+/* =====================================================
+   MAIN CONTAINER
+===================================================== */
+
+#game-container {
+    position: relative;
+
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+
+    overflow: hidden;
+
+    background: var(--black);
+}
+
+/* =====================================================
+   GAME WORLD
+===================================================== */
+
+#game-world {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+
+    background: #291311;
+}
+
+#gameCanvas {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    outline: none;
+}
+
+/* =====================================================
+   CINEMATIC VIGNETTE
+===================================================== */
+
+.screen-vignette {
+    position: absolute;
+    inset: 0;
+
+    z-index: 2;
+
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            transparent 40%,
+            rgba(0, 0, 0, 0.22) 75%,
+            rgba(0, 0, 0, 0.82) 100%
+        );
+}
+
+/* =====================================================
+   SCREEN NOISE
+===================================================== */
+
+.screen-noise {
+    position: absolute;
+    inset: 0;
+
+    z-index: 8;
+
+    pointer-events: none;
+
+    opacity: 0.055;
+
+    background-image:
+        url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.65'/%3E%3C/svg%3E");
+}
+
+/* =====================================================
+   ARCADE SCANLINES
+   Prepared for CRT mode
+===================================================== */
+
+.screen-scanlines {
+    position: absolute;
+    inset: 0;
+
+    z-index: 9;
+
+    pointer-events: none;
+
+    opacity: 0.12;
+
+    background: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 3px,
+        rgba(0, 0, 0, 0.35) 4px
+    );
+}
+
+/* =====================================================
+   HEADER HUD
+===================================================== */
+
+#game-hud {
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+
+    height: 85px;
+
+    padding: 0 35px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    z-index: 10;
+
+    background:
+        linear-gradient(
+            to bottom,
+            rgba(12, 7, 7, 0.96),
+            rgba(12, 7, 7, 0.72),
+            transparent
+        );
+
+    border-bottom: 1px solid rgba(217, 54, 39, 0.25);
+}
+
+/* LOGO */
+
+.game-logo {
+    display: flex;
+    align-items: center;
+
+    gap: 13px;
+}
+
+.logo-icon {
+    font-size: 36px;
+
+    color: var(--red);
+
+    text-shadow:
+        0 0 10px rgba(217, 54, 39, 0.5),
+        0 0 25px rgba(217, 54, 39, 0.3);
+}
+
+.logo-text h1 {
+    font-family: var(--font-title);
+
+    font-size: 25px;
+
+    letter-spacing: 2px;
+
+    color: var(--white);
+}
+
+.logo-text span {
+    display: block;
+
+    margin-top: 2px;
+
+    font-size: 10px;
+
+    letter-spacing: 4px;
+
+    color: var(--red);
+    font-weight: 800;
+}
+
+/* HEADER CENTER */
+
+.hud-center {
+    position: absolute;
+
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.level-indicator,
+.weapon-indicator {
+    display: flex;
+    flex-direction: column;
+
+    gap: 2px;
+}
+
+.hud-label {
+    color: var(--gray);
+
+    font-size: 10px;
+
+    letter-spacing: 3px;
+
+    font-weight: 800;
+}
+
+.hud-value {
+    color: var(--yellow);
+
+    font-size: 16px;
+
+    font-weight: 800;
+
+    letter-spacing: 2px;
+}
+
+/* =====================================================
+   BOTTOM HUD
+===================================================== */
+
+#bottom-hud {
+    position: absolute;
+
+    left: 0;
+    bottom: 0;
+
+    width: 100%;
+
+    min-height: 135px;
+
+    padding: 20px 35px;
+
+    display: grid;
+
+    grid-template-columns:
+        1fr 1fr 1fr 1.1fr;
+
+    gap: 12px;
+
+    z-index: 10;
+
+    background:
+        linear-gradient(
+            to top,
+            rgba(10, 6, 6, 0.98),
+            rgba(16, 9, 9, 0.92),
+            rgba(16, 9, 9, 0.45)
+        );
+
+    border-top: 2px solid var(--border);
+}
+
+/* =====================================================
+   HUD PANELS
+===================================================== */
+
+.hud-panel {
+    min-width: 0;
+
+    padding: 10px 15px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(48, 32, 28, 0.7),
+            rgba(25, 15, 15, 0.8)
+        );
+
+    border-left: 3px solid var(--red-dark);
+}
+
+.hud-panel-title {
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    margin-bottom: 8px;
+
+    font-size: 11px;
+
+    font-weight: 800;
+
+    letter-spacing: 2px;
+
+    color: var(--gray);
+}
+
+.hud-icon {
+    font-size: 17px;
+
+    color: var(--red);
+}
+
+/* =====================================================
+   HEALTH
+===================================================== */
+
+.hud-number {
+    display: flex;
+    align-items: baseline;
+
+    gap: 5px;
+
+    font-family: var(--font-title);
+
+    font-size: 27px;
+
+    color: var(--white);
+}
+
+.hud-number small {
+    font-family: var(--font-main);
+
+    font-size: 14px;
+
+    color: var(--gray);
+}
+
+.hud-bar {
+    width: 100%;
+
+    height: 7px;
+
+    margin-top: 8px;
+
+    background: #43201C;
+
+    overflow: hidden;
+}
+
+.health-fill {
+    width: 100%;
+
+    height: 100%;
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--red-dark),
+            var(--red-light)
+        );
+
+    box-shadow: 0 0 12px rgba(255, 60, 40, 0.4);
+
+    transition: width 0.25s ease;
+}
+
+/* =====================================================
+   WEAPON
+===================================================== */
+
+.weapon-name {
+    font-family: var(--font-title);
+
+    font-size: 23px;
+
+    letter-spacing: 2px;
+
+    color: var(--yellow);
+}
+
+.weapon-description {
+    margin-top: 2px;
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+    color: var(--orange);
+}
+
+/* =====================================================
+   ENEMY COUNTER
+===================================================== */
+
+.enemy-description {
+    margin-top: 4px;
+
+    color: var(--red);
+
+    font-size: 11px;
+
+    letter-spacing: 2px;
+
+    font-weight: 800;
+}
+
+/* =====================================================
+   CONTROLS
+===================================================== */
+
+.controls-panel {
+    display: flex;
+    flex-direction: column;
+
+    gap: 4px;
+}
+
+.controls-panel .hud-panel-title {
+    margin-bottom: 3px;
+}
+
+.control-row {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+}
+
+.control-row kbd {
+    min-width: 62px;
+
+    padding: 2px 6px;
+
+    text-align: center;
+
+    font-family: var(--font-main);
+
+    font-size: 11px;
+
+    font-weight: 800;
+
+    color: var(--yellow);
+
+    background: #211413;
+
+    border: 1px solid var(--border);
+}
+
+.control-row span {
+    font-size: 10px;
+
+    font-weight: 800;
+
+    letter-spacing: 1px;
+
+    color: var(--gray);
+}
+
+/* =====================================================
+   START SCREEN
+===================================================== */
+
+#start-screen {
+    position: absolute;
+    inset: 0;
+
+    z-index: 20;
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            rgba(78, 20, 15, 0.83),
+            rgba(12, 7, 7, 0.95) 75%
+        );
+
+    backdrop-filter: blur(5px);
+}
+
+/* TITLE DECORATION */
+
+.title-decoration {
+    display: flex;
+    align-items: center;
+
+    gap: 22px;
+
+    margin-bottom: 15px;
+
+    color: var(--red);
+
+    font-size: 25px;
+}
+
+.title-decoration div {
+    width: 140px;
+    height: 2px;
+
+    background: var(--red-dark);
+}
+
+/* MAIN TITLE */
+
+.main-title {
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+}
+
+.title-overline {
+    font-size: 11px;
+
+    font-weight: 800;
+
+    letter-spacing: 5px;
+
+    color: var(--orange);
+
+    margin-bottom: 12px;
+}
+
+.main-title h2 {
+    font-family: var(--font-title);
+
+    font-size: clamp(65px, 10vw, 125px);
+
+    line-height: 0.85;
+
+    letter-spacing: 5px;
+
+    color: var(--white);
+
+    text-shadow:
+        5px 5px 0 #581A16,
+        0 0 25px rgba(217, 54, 39, 0.25);
+}
+
+.main-title h2 span {
+    color: var(--red);
+
+    text-shadow:
+        4px 4px 0 #49120F,
+        0 0 35px rgba(217, 54, 39, 0.4);
+}
+
+.title-subtitle {
+    margin-top: 20px;
+
+    font-family: var(--font-title);
+
+    font-size: 17px;
+
+    letter-spacing: 7px;
+
+    color: var(--yellow);
+}
+
+/* DIVIDER */
+
+.start-divider {
+    width: 250px;
+    height: 2px;
+
+    margin: 28px 0;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            var(--red),
+            transparent
+        );
+}
+
+/* DESCRIPTION */
+
+.start-description {
+    font-size: 14px;
+
+    font-weight: 800;
+
+    line-height: 1.7;
+
+    letter-spacing: 3px;
+
+    color: var(--gray);
+}
+
+/* =====================================================
+   START BUTTON
+===================================================== */
+
+#start-button {
+    position: relative;
+
+    margin-top: 30px;
+
+    padding: 16px 38px;
+
+    min-width: 260px;
+
+    border: 2px solid var(--red);
+
+    background:
+        linear-gradient(
+            135deg,
+            #A52520,
+            #641713
+        );
+
+    color: var(--white);
+
+    font-family: var(--font-title);
+
+    font-size: 16px;
+
+    letter-spacing: 3px;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 0 15px rgba(217, 54, 39, 0.2),
+        inset 0 0 12px rgba(255, 255, 255, 0.05);
+
+    transition: all 0.2s ease;
+}
+
+#start-button span {
+    margin-right: 8px;
+
+    color: var(--yellow);
+}
+
+#start-button:hover {
+    transform: scale(1.05);
+
+    background:
+        linear-gradient(
+            135deg,
+            #E03D2C,
+            #8B1C17
+        );
+
+    box-shadow:
+        0 0 25px rgba(217, 54, 39, 0.6);
+}
+
+#start-button:active {
+    transform: scale(0.97);
+}
+
+/* FOOTER */
+
+.start-footer {
+    display: flex;
+
+    gap: 30px;
+
+    margin-top: 35px;
+
+    font-size: 10px;
+
+    font-weight: 800;
+
+    letter-spacing: 3px;
+
+    color: #8C5B4D;
+}
+
+/* =====================================================
+   CROSSHAIR
+===================================================== */
+
+#crosshair {
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+
+    width: 20px;
+    height: 20px;
+
+    transform: translate(-50%, -50%);
+
+    z-index: 4;
+
+    pointer-events: none;
+
+    opacity: 0.75;
+}
+
+#crosshair span {
+    position: absolute;
+
+    background: rgba(255, 235, 210, 0.85);
+}
+
+#crosshair span:first-child {
+    width: 2px;
+    height: 18px;
+
+    left: 9px;
+    top: 1px;
+}
+
+#crosshair span:last-child {
+    width: 18px;
+    height: 2px;
+
+    left: 1px;
+    top: 9px;
+}
+
+/* =====================================================
+   LOCATION NOTICE
+===================================================== */
+
+#location-notice {
+    position: absolute;
+
+    left: 50%;
+    top: 18%;
+
+    transform: translateX(-50%);
+
+    z-index: 5;
+
+    text-align: center;
+
+    pointer-events: none;
+
+    opacity: 0;
+
+    animation: locationIntro 4s ease forwards;
+}
+
+#location-notice span {
+    font-size: 11px;
+
+    font-weight: 800;
+
+    letter-spacing: 5px;
+
+    color: var(--orange);
+}
+
+#location-notice h2 {
+    margin-top: 7px;
+
+    font-family: var(--font-title);
+
+    font-size: 34px;
+
+    letter-spacing: 4px;
+
+    color: var(--white);
+}
+
+.notice-line {
+    width: 180px;
+    height: 2px;
+
+    margin: 12px auto;
+
+    background: var(--red);
+}
+
+@keyframes locationIntro {
+
+    0% {
+        opacity: 0;
+        transform: translate(-50%, 15px);
+    }
+
+    15% {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+
+    75% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+    }
+
+}
+
+/* =====================================================
+   DAMAGE EFFECT
+===================================================== */
+
+#damage-overlay {
+    position: absolute;
+    inset: 0;
+
+    z-index: 7;
+
+    pointer-events: none;
+
+    opacity: 0;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            transparent 35%,
+            rgba(200, 0, 0, 0.7) 100%
+        );
+}
+
+#damage-overlay.active {
+    animation: damageFlash 0.35s ease-out;
+}
+
+@keyframes damageFlash {
+
+    0% {
+        opacity: 0.9;
+    }
+
+    100% {
+        opacity: 0;
+    }
+
+}
+
+/* =====================================================
+   GAME MESSAGE
+===================================================== */
+
+#game-message {
+    position: absolute;
+
+    top: 105px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    z-index: 11;
+
+    pointer-events: none;
+
+    padding: 7px 20px;
+
+    background: rgba(20, 10, 10, 0.8);
+
+    border-left: 3px solid var(--red);
+
+    opacity: 0;
+
+    transition: opacity 0.3s;
+}
+
+#game-message.visible {
+    opacity: 1;
+}
+
+#message-text {
+    font-size: 13px;
+
+    font-weight: 800;
+
+    letter-spacing: 3px;
+
+    color: var(--yellow);
+}
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media (max-width: 850px) {
+
+    #game-hud {
+        padding: 0 18px;
+    }
+
+    #bottom-hud {
+        padding: 12px 15px;
+
+        grid-template-columns: 1fr 1fr;
+
+        gap: 8px;
+    }
+
+    .hud-panel {
+        padding: 7px 10px;
+    }
+
+    .hud-center {
+        display: none;
+    }
+
+    .weapon-name {
+        font-size: 19px;
+    }
+
+    .hud-number {
+        font-size: 22px;
+    }
+
+}
+
+@media (max-width: 500px) {
+
+    #game-hud {
+        height: 65px;
+
+        padding: 0 12px;
+    }
+
+    .logo-icon {
+        font-size: 25px;
+    }
+
+    .logo-text h1 {
+        font-size: 17px;
+    }
+
+    .logo-text span {
+        font-size: 8px;
+        letter-spacing: 2px;
+    }
+
+    .hud-right {
+        display: none;
+    }
+
+    #bottom-hud {
+        min-height: 125px;
+
+        padding: 8px;
+
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .hud-panel-title {
+        font-size: 9px;
+    }
+
+    .controls-panel {
+        display: none;
+    }
+
+    .main-title h2 {
+        font-size: 58px;
+    }
+
+    .title-overline {
+        font-size: 8px;
+        letter-spacing: 2px;
+    }
+
+    .title-subtitle {
+        font-size: 12px;
+        letter-spacing: 4px;
+    }
+
+    .start-footer {
+        gap: 12px;
+        font-size: 8px;
+    }
+
+}
+
+/* =====================================================
+   ARCADE PREPARATION
+===================================================== */
+
+.arcade-mode {
+    filter:
+        contrast(1.15)
+        saturate(1.2);
+}
+
+.arcade-mode .screen-scanlines {
+    opacity: 0.35;
+}
+
+.arcade-mode .screen-noise {
+    opacity: 0.12;
+}
+
+.arcade-mode #gameCanvas {
+    filter:
+        contrast(1.08)
+        saturate(1.15);
+}
+
+/* =====================================================
+   CURSOR
+===================================================== */
+
+body {
+    cursor: crosshair;
+}
+
+button {
+    cursor: pointer;
+}
